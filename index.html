@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="Личный трекер прохождения GTA VI на PS5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>GTA VI Ultimate Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#090b12;--panel:#121622;--panel2:#191f2d;--line:#293247;--text:#f3f5fa;--muted:#9ba6bb;--pink:#ff4fa3;--cyan:#51d8e8;--green:#53d69a;--yellow:#f4c76a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#392044 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 16px;position:sticky;top:0;background:#090b12ed;backdrop-filter:blur(14px);z-index:5;border-bottom:1px solid var(--line)}
+.kicker{color:var(--cyan);font-size:11px;letter-spacing:.2em;font-weight:800}.brand{font-size:25px;font-weight:900;letter-spacing:-.04em;margin:3px 0}.brand span{color:var(--pink)}.sub{color:var(--muted);font-size:12px}
+main{max-width:850px;margin:auto;padding:16px 14px 92px}.hero{background:linear-gradient(125deg,#25182f,#152635 70%,#10212a);border:1px solid #49314e;border-radius:20px;padding:18px;margin-bottom:15px;position:relative;overflow:hidden}.hero:after{content:"VI";position:absolute;right:12px;top:-22px;font-size:112px;font-weight:1000;color:#ffffff0b}.hero h1{font-size:22px;margin:0 0 5px}.hero p{margin:0;color:#c4c9d5;font-size:13px;max-width:78%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{display:block;font-size:23px}.stat small{color:var(--muted);font-size:11px}
+.progress{height:9px;background:#252d3c;border-radius:9px;overflow:hidden;margin:10px 0 4px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .2s}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 13px;scrollbar-width:none}nav button,.chip,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:9px 13px;font-weight:650;white-space:nowrap}nav button.active{background:linear-gradient(90deg,#71305d,#175a68);border-color:#a64f91}
+h2{font-size:18px;margin:14px 2px 10px}.muted{color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.toolbar input,.toolbar select,.field{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px;min-width:0}.toolbar input{flex:1;min-width:150px}
+.task{display:flex;align-items:flex-start;gap:11px;padding:13px;border-bottom:1px solid #222b3b}.task:last-child{border:0}.task input{width:19px;height:19px;accent-color:var(--green);margin-top:2px;flex:none}.task label{flex:1}.task.done label{text-decoration:line-through;color:#7f8a9e}.tag{display:inline-block;font-size:10px;color:var(--yellow);border:1px solid #62502b;border-radius:5px;padding:2px 5px;margin:5px 4px 0 0}.section{background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:10px 0;overflow:hidden}.section summary{padding:14px;cursor:pointer;font-weight:750}.section summary small{float:right;color:var(--muted);font-weight:500}
+button.primary{background:linear-gradient(90deg,#9a3474,#176a78);border:0}button.danger{color:#ff9eac}
+.empty{padding:22px;text-align:center;color:var(--muted)}.note{background:#292316;border:1px solid #66512c;color:#f5d99b;border-radius:12px;padding:12px;font-size:12px;margin:12px 0}
+.car{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;padding:13px;border-bottom:1px solid #222b3b}.car small{display:block;color:var(--muted)}.car button{padding:6px 10px}
+form{display:grid;gap:9px;margin:12px 0}.field{width:100%}.footer{position:fixed;bottom:0;left:0;right:0;background:#090b12ed;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:11px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hidden{display:none!important}
+@media(min-width:650px){header{padding-left:max(18px,calc((100vw - 820px)/2))}main{padding-top:22px}.hero{padding:25px}.hero h1{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div class="kicker">VICE CITY • PERSONAL PROGRESS SYSTEM</div><div class="brand">GTA VI <span>ULTIMATE TRACKER</span></div><div class="sub">PS5 · Русский язык · Минимум спойлеров · Локальное сохранение</div></header>
+<main>
+<section class="hero"><h1>Твой путь к 100%</h1><p>Сюжет, активности, коллекции, пропускаемые события и личный гараж — в одном месте.</p></section>
+<div class="stats"><div class="stat"><b id="percent">0%</b><small>Отмечено задач</small></div><div class="stat"><b id="completed">0</b><small>Выполнено</small></div><div class="stat"><b id="remaining">0</b><small>Осталось</small></div></div>
+<div class="progress"><div class="bar" id="bar"></div></div><div class="sub" id="progressText">Начни отмечать выполненное</div>
+<nav id="tabs">
+<button class="active" data-tab="tasks">Чек-лист</button><button data-tab="garage">Гараж</button><button data-tab="missables">Не пропустить</button><button data-tab="notes">Заметки</button>
+</nav>
+<section id="tasks">
+<h2>Контроль прохождения</h2>
+<div class="toolbar"><input id="search" placeholder="Поиск по задачам…"><select id="filter"><option value="all">Все задачи</option><option value="open">Не выполнено</option><option value="done">Выполнено</option></select></div>
+<div id="taskGroups"></div>
+<div class="actions"><button id="export" class="primary">Экспорт прогресса</button><button id="importBtn">Импорт</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+</section>
+<section id="garage" class="hidden">
+<h2>Личный гараж</h2><p class="muted">Добавляй редкие, уникальные и просто интересные экземпляры. Источник/место получения можно записать в заметку.</p>
+<form id="carForm"><input class="field" id="carName" placeholder="Название автомобиля" required><input class="field" id="carType" placeholder="Категория (суперкар, классика…)"><input class="field" id="carWhere" placeholder="Где найден / примечание"><button class="primary">Добавить в гараж</button></form>
+<div class="toolbar"><input id="carSearch" placeholder="Найти в гараже…"><select id="carFilter"><option value="all">Все</option><option value="found">Найдено</option><option value="wanted">Ищу</option></select></div><div class="section" id="cars"></div>
+</section>
+<section id="missables" class="hidden">
+<h2>Контроль пропускаемых событий</h2><div class="note">Это список мер предосторожности, а не подтверждённый каталог всех missable-событий. Перед продвижением сюжета сверяйся с актуальным руководством и внутриигровыми уведомлениями.</div><div class="section" id="missableList"></div>
+</section>
+<section id="notes" class="hidden">
+<h2>Журнал прохождения</h2><textarea id="journal" class="field" rows="8" placeholder="Записывай главу, текущую цель, координаты, подсказки и то, что нужно проверить позже…"></textarea><div class="actions"><button id="saveNote" class="primary">Сохранить заметку</button><span class="muted" id="savedMsg"></span></div>
+<h2>Резервная копия</h2><p class="muted">Экспортируй JSON перед очисткой данных браузера или переносом на другой телефон.</p><button id="export2">Скачать резервную копию</button>
+</section>
+</main><div class="footer">Данные хранятся на этом устройстве в браузере. Неофициальный фанатский трекер.</div>
+<script>
+const seed = [
+["Подготовка","Создать отдельное ручное сохранение перед важными сюжетными этапами","важно"],
+["Подготовка","Проверять карту, телефон и новые уведомления после каждой сюжетной миссии",""],
+["Подготовка","Проверять доступные побочные активности перед продвижением сюжета","может быть пропущено"],
+["Сюжет","Завершить все основные сюжетные задания","сюжет"],
+["Сюжет","Проверить итоговый экран прогресса после завершения сюжета",""],
+["Побочные задания","Проверить все доступные линии побочных персонажей",""],
+["Побочные задания","Завершить все доступные задания и активности, учитываемые в 100%",""],
+["Коллекции","Проверить полный список коллекционных предметов в меню прогресса",""],
+["Коллекции","Завершить доступные наборы коллекционных предметов",""],
+["Коллекции","Проверить фото-, исследовательские и поисковые активности",""],
+["Транспорт","Проверить счётчик сканирования моделей автомобилей",""],
+["Транспорт","Записывать уникальные автомобили и место их обнаружения",""],
+["Животные и мир","Проверить прогресс изучения животных",""],
+["Испытания","Проверить гоночные, спортивные и прочие испытания",""],
+["Мини-игры","Проверить все доступные мини-игры и их условия завершения",""],
+["Финальная проверка","Сверить все категории с внутриигровым меню 100%",""],
+["Трофеи PS5","Проверить список трофеев PS5 и условия каждого оставшегося трофея",""],
+["Трофеи PS5","Получить все доступные трофеи и проверить платиновый статус",""]
+];
+const missables = [
+"Сделать ручное сохранение перед началом каждой главы или крупного сюжетного этапа",
+"После каждой сюжетной миссии проверять карту на новые значки и события",
+"Не откладывать события с таймером, звонком или ограниченным окном доступности",
+"Проверять сообщения, приглашения и новые контакты в телефоне персонажа",
+"Перед финальными сюжетными этапами проверить незавершённые побочные линии",
+"При обнаружении редкого транспорта записать название, место и условия появления",
+"Не полагаться только на автосохранение; сохранять отдельные резервные слоты"
+];
+const KEY="gta6ultimate.v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"null")||{tasks:{},cars:[],journal:""};
+seed.forEach((g,i)=>{if(!(i in state.tasks))state.tasks[i]=false});
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function render(){
+ const total=seed.length,done=seed.filter((_,i)=>state.tasks[i]).length,p=Math.round(done/total*100);
+ document.getElementById("percent").textContent=p+"%";document.getElementById("completed").textContent=done;document.getElementById("remaining").textContent=total-done;document.getElementById("bar").style.width=p+"%";document.getElementById("progressText").textContent=`${done} из ${total} пунктов отмечено`;
+ const q=document.getElementById("search").value.toLowerCase(),f=document.getElementById("filter").value,host=document.getElementById("taskGroups");host.innerHTML="";
+ [...new Set(seed.map(x=>x[0]))].forEach(group=>{
+  const rows=seed.map((x,i)=>({...{x,i}})).filter(o=>o.x[0]===group&&o.x[1].toLowerCase().includes(q)&&(f==="all"||(f==="done"&&state.tasks[o.i])||(f==="open"&&!state.tasks[o.i])));
+  if(!rows.length)return;const d=document.createElement("details");d.className="section";d.open=true;const s=document.createElement("summary");s.textContent=group;s.innerHTML+=` <small>${seed.filter(x=>x[0]===group&&state.tasks[seed.indexOf(x)]).length}/${seed.filter(x=>x[0]===group).length}</small>`;d.append(s);
+  rows.forEach(({x,i})=>{const div=document.createElement("div");div.className="task"+(state.tasks[i]?" done":"");const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!state.tasks[i];cb.onchange=()=>{state.tasks[i]=cb.checked;save()};const lab=document.createElement("label");lab.textContent=x[1];div.append(cb,lab);if(x[2]){const tag=document.createElement("span");tag.className="tag";tag.textContent=x[2];div.append(tag)}d.append(div)});host.append(d);
+ });
+ const cars=document.getElementById("cars");cars.innerHTML="";let cs=state.cars.filter(c=>(c.name+" "+c.type+" "+c.where).toLowerCase().includes(document.getElementById("carSearch").value.toLowerCase())&&(document.getElementById("carFilter").value==="all"||(document.getElementById("carFilter").value==="found"&&c.found)||(document.getElementById("carFilter").value==="wanted"&&!c.found)));
+ if(!cs.length)cars.innerHTML='<div class="empty">Пока пусто. Добавь первый автомобиль выше.</div>';
+ cs.forEach(c=>{const row=document.createElement("div");row.className="car";const info=document.createElement("div");const b=document.createElement("b");b.textContent=c.name;const sm=document.createElement("small");sm.textContent=[c.type,c.where].filter(Boolean).join(" · ");info.append(b,sm);const tools=document.createElement("div");const toggle=document.createElement("button");toggle.textContent=c.found?"Найдено ✓":"Ищу";toggle.onclick=()=>{c.found=!c.found;save()};const del=document.createElement("button");del.textContent="×";del.className="danger";del.onclick=()=>{state.cars=state.cars.filter(x=>x.id!==c.id);save()};tools.append(toggle,del);row.append(info,tools);cars.append(row)});
+ document.getElementById("journal").value=state.journal||"";
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");["tasks","garage","missables","notes"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab))});
+document.getElementById("search").oninput=render;document.getElementById("filter").onchange=render;document.getElementById("carSearch").oninput=render;document.getElementById("carFilter").onchange=render;
+document.getElementById("carForm").onsubmit=e=>{e.preventDefault();state.cars.push({id:Date.now(),name:carName.value.trim(),type:carType.value.trim(),where:carWhere.value.trim(),found:false});e.target.reset();save()};
+document.getElementById("missableList").innerHTML=missables.map((x,i)=>`<div class="task"><input type="checkbox" id="m${i}"><label for="m${i}">${x}</label></div>`).join("");
+document.getElementById("saveNote").onclick=()=>{state.journal=document.getElementById("journal").value;localStorage.setItem(KEY,JSON.stringify(state));document.getElementById("savedMsg").textContent="Сохранено на устройстве"};
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="gta-vi-tracker-backup.json";a.click();URL.revokeObjectURL(a.href)}
+document.getElementById("export").onclick=exportData;document.getElementById("export2").onclick=exportData;document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text());if(!v.tasks||!Array.isArray(v.cars))throw Error();state=v;save();alert("Прогресс импортирован")}catch{alert("Не удалось прочитать резервную копию")}};
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+render();
+</script></body></html>

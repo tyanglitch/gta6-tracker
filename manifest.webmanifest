@@ -1,0 +1,18 @@
+{
+  "name": "GTA VI Ultimate Tracker",
+  "short_name": "GTA VI Tracker",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090b12",
+  "theme_color": "#090b12",
+  "lang": "ru",
+  "description": "Личный трекер прохождения GTA VI на PS5",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
